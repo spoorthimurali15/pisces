@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Pisces Boyfriend | Cosmic Love Bureau</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --night: #111426;
+  --navy: #1b203a;
+  --card: #222742;
+  --gold: #e5cc91;
+  --gold-light: #f5e6bc;
+  --lavender: #c6b4e5;
+  --muted: #a9a6c2;
+  --white: #f8f1e7;
+  --line: rgba(229,204,145,.23);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, #30304f 0%, transparent 45%),
+    var(--night);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .55;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+    radial-gradient(2px 2px at 80% 30%, #e5cc91 99%, transparent),
+    radial-gradient(1px 1px at 40% 70%, white 99%, transparent),
+    radial-gradient(2px 2px at 65% 85%, #c6b4e5 99%, transparent),
+    radial-gradient(1px 1px at 90% 65%, white 99%, transparent);
+  background-size: 230px 230px;
+}
+
+.container {
+  width: min(100% - 36px, 850px);
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  text-align: center;
+  padding: 75px 15px 55px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 9vw, 83px);
+  line-height: .95;
+  color: var(--gold-light);
+  font-weight: 500;
+  margin: 25px 0 12px;
+}
+
+header h1 em {
+  display: block;
+  color: var(--lavender);
+  font-weight: 400;
+}
+
+.subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.hero-art {
+  width: 100%;
+  max-width: 470px;
+  height: 220px;
+  margin: 30px auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(145deg,#272c4c,#15182d);
+  position: relative;
+}
+
+.hero-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .8;
+}
+
+.hero-art .overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(0deg,rgba(17,20,38,.4),transparent);
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 35px;
+  font-style: italic;
+  color: white;
+  text-shadow: 0 2px 15px #000;
+}
+
+.hero-tag {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.intro {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 45px;
+  color: var(--muted);
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 21px;
+  line-height: 1.6;
+}
+
+.intro strong { color: var(--gold-light); }
+
+.section-heading {
+  text-align: center;
+  margin: 55px 0 25px;
+}
+
+.section-heading span {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 10px;
+}
+
+.section-heading h2 {
+  font: italic 38px 'Cormorant Garamond',serif;
+  color: var(--gold-light);
+  margin-top: 7px;
+}
+
+.card {
+  background: linear-gradient(140deg,rgba(39,44,73,.96),rgba(26,30,52,.96));
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 26px;
+  margin-bottom: 17px;
+  transition: transform .25s,border-color .25s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(229,204,145,.55);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 15px;
+}
+
+.icon {
+  font-size: 27px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(198,180,229,.12);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.card small {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.card h3 {
+  font: 600 28px 'Cormorant Garamond',serif;
+  color: var(--gold-light);
+  margin: 4px 0;
+}
+
+.card p {
+  font-size: 14px;
+  color: #c3c0d3;
+  line-height: 1.8;
+}
+
+.card ul {
+  list-style: none;
+  margin-top: 13px;
+}
+
+.card li {
+  font-size: 13px;
+  color: #d4d0e0;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.card li::before {
+  content: '✦';
+  color: var(--gold);
+  margin-right: 10px;
+}
+
+.reveal-btn {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 11px 17px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-top: 17px;
+  transition: .2s;
+}
+
+.reveal-btn:hover {
+  background: var(--gold);
+  color: var(--night);
+}
+
+.reveal-content {
+  display: none;
+  margin-top: 18px;
+  padding: 16px;
+  background: rgba(198,180,229,.08);
+  border-left: 2px solid var(--lavender);
+  color: var(--lavender);
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.reveal-content.show {
+  display: block;
+  animation: fadeIn .5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.lucky-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.lucky-item {
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--line);
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.lucky-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 6px;
+}
+
+.lucky-item strong {
+  color: var(--gold-light);
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 19px;
+}
+
+.final {
+  text-align: center;
+  padding: 65px 25px;
+  margin: 55px 0 35px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: radial-gradient(ellipse at center,rgba(119,94,152,.2),transparent 70%);
+}
+
+.final .moon {
+  font-size: 45px;
+  margin-bottom: 20px;
+}
+
+.final h2 {
+  font: italic 43px 'Cormorant Garamond',serif;
+  color: var(--gold-light);
+  margin: 12px 0 22px;
+}
+
+.final p {
+  font: 20px/1.7 'Cormorant Garamond',serif;
+  color: #d2cce0;
+  max-width: 560px;
+  margin: auto;
+}
+
+.final .destiny {
+  color: var(--gold);
+  font-size: 28px;
+  margin: 27px auto;
+}
+
+.secret-box {
+  background: rgba(198,180,229,.07);
+  border: 1px dashed var(--lavender);
+  padding: 24px;
+  border-radius: 16px;
+  margin-top: 25px;
+}
+
+.secret-box h3 {
+  font: italic 27px 'Cormorant Garamond',serif;
+  color: var(--lavender);
+  margin-bottom: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 10px 60px;
+  color: #88849f;
+  font: italic 17px 'Cormorant Garamond',serif;
+  line-height: 1.8;
+}
+
+footer strong { color: var(--gold); }
+
+@media(max-width:500px) {
+  header { padding-top: 55px; }
+  .card { padding: 21px; }
+  .card h3 { font-size: 25px; }
+  .lucky-grid { grid-template-columns: 1fr 1fr; }
+  .final h2 { font-size: 35px; }
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<div class="container">
+
+<header>
+  <div class="eyebrow">✦ THE COSMIC LOVE BUREAU ✦</div>
+
+  <h1>The Pisces <em>Boyfriend</em></h1>
+
+  <p class="subtitle">A very serious forecast for a very unserious man.</p>
+
+  <div class="hero-art">
+    <img src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=85" alt="Celestial night sky">
+    <div class="overlay">written in the stars ✦</div>
+  </div>
+
+  <div class="hero-tag">SPECIAL EDITION · EXCLUSIVELY FOR HIM</div>
+</header>
+
+<p class="intro">
+  The stars have been consulted. Venus has been questioned.
+  Mercury is slightly intimidated.
+  <strong>And apparently, you're still obsessed with your girlfriend.</strong>
+</p>
+
+<div class="section-heading">
+  <span>YOUR COSMIC REPORT</span>
+  <h2>The stars have something to say...</h2>
+</div>
+
+<!-- 01 -->
+<section class="card">
+  <div class="card-top">
+    <div class="icon">🌌</div>
+    <div>
+      <small>01 · GENERAL COSMIC ENERGY</small>
+      <h3>A certified lover boy epidemic.</h3>
+    </div>
+  </div>
+  <p>
+    The stars have detected unusually high levels of sweetness,
+    intelligence and romantic nonsense in your vicinity.
+    Your Pisces energy is currently operating at 847%.
+    This may result in excessive daydreaming, emotionally analysing
+    a single text message, and looking suspiciously adorable
+    while doing absolutely nothing.
+  </p>
+</section>
+
+<!-- 02 -->
+<section class="card">
+  <div class="card-top">
+    <div class="icon">💘</div>
+    <div>
+      <small>02 · LOVE LIFE FORECAST</small>
+      <h3>Down horrendous. Astronomically.</h3>
+    </div>
+  </div>
+  <p>
+    Venus has officially filed a complaint because you are
+    making romance look like a competitive sport.
+  </p>
+  <ul>
+    <li>Random urges to say "I love you" approximately 46 times.</li>
+    <li>A sudden desire to be hugged for absolutely no reason.</li>
+    <li>Thinking about your girlfriend instead of doing literally anything productive.</li>
+    <li>An increased probability of being called cute against your will.</li>
+  </ul>
+</section>
+
+<!-- 03 -->
+<section class="card">
+  <div class="card-top">
+    <div class="icon">📚</div>
+    <div>
+      <small>03 · ACADEMIC PREDICTIONS</small>
+      <h3>Mercury is intimidated.</h3>
+    </div>
+  </div>
+  <p>Your academic performance remains suspiciously impressive.</p>
+  <ul>
+    <li>99% chance of understanding things before everyone else.</li>
+    <li>100% chance of being an academic weapon.</li>
+    <li>0% chance of understanding why your girlfriend thinks you're so cute.</li>
+    <li>A minor risk of overthinking an assignment that was actually quite easy.</li>
+  </ul>
+  <p style="margin-top:15px;color:var(--gold-light)">
+    WARNING: Being the smartest person in the room does not
+    exempt you from being a certified babygirl.
+  </p>
+</section>
+
+<!-- 04 -->
+<section class="card">
+  <div class="card-top">
+    <div class="icon">🌀</div>
+    <div>
+      <small>04 · PHYSICAL ATTRIBUTES UNDER COSMIC INVESTIGATION</small>
+      <h3>The curly hair situation.</h3>
+    </div>
+  </div>
+  <p>
+    Scientists have been unable to determine how those curls
+    manage to look so good.
+  </p>
+  <ul>
+    <li>35% genetics.</li>
+    <li>25% divine intervention.</li>
+    <li>40% unfair advantage over other human beings.</li>
+  </ul>
+  <p style="margin-top:12px">Further research is required. Preferably by your girlfriend.</p>
+</section>
+
+<!-- 05 -->
+<section class="card">
+  <div class="card-top">
+    <div class="icon">🌧️</div>
+    <div>
+      <small>05 · EMOTIONAL WEATHER REPORT</small>
+      <h3>100% chance of feelings.</h3>
+    </div>
+  </div>
+  <p>Today's forecast includes:</p>
+  <ul>
+    <li>Occasional bouts of extreme tenderness.</li>
+    <li>A few emotional thunderstorms caused by overthinking.</li>
+    <li>Heavy showers of affection.</li>
+    <li>Warm cuddly conditions with a high chance of missing someone.</li>
+  </ul>
+  <p style="margin-top:12px">Keep your heart hydrated. It is doing a LOT of work.</p>
+</section>
+
+<!-- 06 -->
+<section class="card">
+  <div class="card-top">
+    <div class="icon">⚠️</div>
+    <div>
+      <small>06 · WARNING FROM VENUS</small>
+      <h3>Proceed with extreme cuteness.</h3>
+    </div>
+  </div>
+  <p>The stars advise you to avoid:</p>
+  <ul>
+    <li>Being too adorable in public.</li>
+    <li>Pretending you don't want attention.</li>
+    <li>Saying "nothing" when something is clearly wrong.</li>
+    <li>Letting your girlfriend see you looking extra cute and expecting her to behave normally.</li>
+  </ul>
+  <p style="margin-top:12px">The last incident resulted in approximately 37 affectionate messages.</p>
+</section>
+
+<!-- 07 -->
+<section class="card">
+  <div class="card-top">
+    <div class="icon">🍀</div>
+    <div>
+      <small>07 · YOUR LUCKY THINGS</small>
+      <h3>Destiny is looking suspiciously romantic.</h3>
+    </div>
+  </div>
+  <div class="lucky-grid">
+    <div class="lucky-item"><span>LUCKY NUMBER</span><strong>2 (you + me)</strong></div>
+    <div class="lucky-item"><span>LUCKY COLOUR</span><strong>Her favourite</strong></div>
+    <div class="lucky-item"><span>LUCKY FOOD</span><strong>Whatever she's sharing</strong></div>
+    <div class="lucky-item"><span>LUCKY PLACE</span><strong>Next to her</strong></div>
+    <div class="lucky-item"><span>LUCKY ACTIVITY</span><strong>Being loved</strong></div>
+    <div class="lucky-item"><span>LUCKY PERSON</span><strong>Your girlfriend. Duh.</strong></div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="card">
+  <div class="card-top">
+    <div class="icon">🔮</div>
+    <div>
+      <small>08 · CONSULT THE STARS</small>
+      <h3>Your classified predictions.</h3>
+    </div>
+  </div>
+  <p>Click each cosmic question to reveal your extremely important fate.</p>
+
+  <button class="reveal-btn" onclick="reveal(0)">What is your cosmic weakness?</button>
+  <div class="reveal-content" id="reveal0">
+    Her smile. Unfortunately, there is no known cure.
+  </div>
+
+  <button class="reveal-btn" onclick="reveal(1)">What does Venus have planned?</button>
+  <div class="reveal-content" id="reveal1">
+    An unexpected compliment from your girlfriend. You will replay it in your head approximately 17 times.
+  </div>
+
+  <button class="reveal-btn" onclick="reveal(2)">What does your future hold?</button>
+  <div class="reveal-content" id="reveal2">
+    More late-night conversations, silly arguments about food, and an unreasonable amount of love.
+  </div>
+
+  <button class="reveal-btn" onclick="reveal(3)">What should you avoid?</button>
+  <div class="reveal-content" id="reveal3">
+    Saying "I'm fine" when you're clearly not. Your girlfriend's detective instincts are too powerful.
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="moon">☾ ✧</div>
+  <div class="eyebrow">08 · THE FINAL COSMIC VERDICT</div>
+  <h2>Your romantic destiny.</h2>
+
+  <p>
+    The universe has reviewed your birth chart, consulted Venus,
+    interviewed Jupiter and conducted several unnecessary calculations.
+  </p>
+
+  <p class="destiny">
+    The conclusion? You're going to be loved. A LOT.
+  </p>
+
+  <p>
+    By one particular girl who thinks your curls are adorable,
+    your brain is ridiculously attractive, your heart is precious
+    and your existence is one of her favourite things.
+  </p>
+
+  <h2 style="font-size:31px;margin-top:30px">
+    Unfortunately, your girlfriend is a permanent cosmic event.
+  </h2>
+
+  <div class="eyebrow" style="margin-top:20px">
+    NO ESCAPE CLAUSE · NO REFUNDS · VALID FOR ALL FUTURE LIFETIMES
+  </div>
+
+  <div class="secret-box">
+    <h3>✦ A message from the universe ✦</h3>
+    <p style="font-size:14px;margin-bottom:16px">
+      There is one last prediction, but it's classified.
+    </p>
+
+    <button class="reveal-btn" onclick="reveal('secret')">
+      Reveal your secret prediction ♡
+    </button>
+
+    <div class="reveal-content" id="revealsecret">
+      <p style="font-size:21px;color:var(--gold-light)">
+        "I think the universe did something right when it made you."
+      </p>
+      <br>
+      I hope life is kind to your soft heart. I hope you achieve
+      every ridiculously ambitious thing you dream of.
+      And I hope, through all the chaos, you always have someone
+      cheering for you.
+      <br><br>
+      (Spoiler: it's me. I'm someone.)
+    </div>
+  </div>
+</section>
+
+<footer>
+  This horoscope has not been approved by any recognised
+  astrological institution.<br>
+  It has, however, been approved by a girl who is
+  <strong>very much in love with you.</strong>
+  <br><br>
+  ✦ End of cosmic transmission ✦
+</footer>
+
+</div>
+
+<script>
+function reveal(id) {
+  const element = document.getElementById('reveal' + id);
+  if (!element) return;
+
+  element.classList.toggle('show');
+}
+</script>
+
+</body>
+</html>
